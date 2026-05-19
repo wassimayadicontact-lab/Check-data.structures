@@ -1,0 +1,111 @@
+ALGORITHM sum_distinct_elements
+VAR
+    A, B : ARRAY[100] OF INTEGER
+    n, m : INTEGER
+    i, j : INTEGER
+    found : BOOLEAN
+    sum : INTEGER
+
+BEGIN
+    sum = 0
+
+    READ n
+    FOR i = 0 TO n - 1 DO
+        READ A[i]
+    END FOR
+
+    READ m
+    FOR i = 0 TO m - 1 DO
+        READ B[i]
+    END FOR
+
+    FOR i = 0 TO n - 1 DO
+        found = FALSE
+        FOR j = 0 TO m - 1 DO
+            IF A[i] = B[j] THEN
+                found = TRUE
+            END IF
+        END FOR
+
+        IF found = FALSE THEN
+            sum = sum + A[i]
+        END IF
+    END FOR
+
+    FOR i = 0 TO m - 1 DO
+        found = FALSE
+        FOR j = 0 TO n - 1 DO
+            IF B[i] = A[j] THEN
+                found = TRUE
+            END IF
+        END FOR
+
+        IF found = FALSE THEN
+            sum = sum + B[i]
+        END IF
+    END FOR
+
+    WRITE sum
+END
+
+
+PROCEDURE dot_product(v1, v2 : ARRAY OF INTEGER,
+                      n : INTEGER,
+                      ps : OUT INTEGER)
+VAR
+    i : INTEGER
+BEGIN
+    ps = 0
+
+    FOR i = 0 TO n - 1 DO
+        ps = ps + v1[i] * v2[i]
+    END FOR
+END
+
+
+FUNCTION dot_product(v1, v2 : ARRAY OF INTEGER,
+                     n : INTEGER) : INTEGER
+VAR
+    i, ps : INTEGER
+BEGIN
+    ps = 0
+
+    FOR i = 0 TO n - 1 DO
+        ps = ps + v1[i] * v2[i]
+    END FOR
+
+    RETURN ps
+END
+
+
+ALGORITHM check_orthogonal_vectors
+VAR
+    nPairs : INTEGER
+    n : INTEGER
+    i, j : INTEGER
+    v1, v2 : ARRAY[100] OF INTEGER
+    ps : INTEGER
+
+BEGIN
+    READ nPairs
+
+    FOR i = 1 TO nPairs DO
+        READ n
+
+        FOR j = 0 TO n - 1 DO
+            READ v1[j]
+        END FOR
+
+        FOR j = 0 TO n - 1 DO
+            READ v2[j]
+        END FOR
+
+        ps = dot_product(v1, v2, n)
+
+        IF ps = 0 THEN
+            WRITE "ORTHOGONAL"
+        ELSE
+            WRITE "NOT ORTHOGONAL"
+        END IF
+    END FOR
+END
